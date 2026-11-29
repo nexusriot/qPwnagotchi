@@ -8,7 +8,8 @@ Section: net
 Priority: optional
 Homepage: https://github.com/vladsever/qPwnagotchi
 Description: PyQt6 manager for your own Pwnagotchi over SSH
- qPwnagotchi is a small desktop GUI to manage your own Pwnagotchi device
- over SSH: status (uptime/disk/ip), service control, logs, config edit
- with backup, SFTP upload/download, reboot/shutdown. Intentionally does
- not provide features for offensive actions.
+ qPwnagotchi is a desktop GUI to manage your own Pwnagotchi device over
+ SSH: dashboard and history charts, service control, live logs, config
+ editing with backups, plugin management, handshake download, SFTP, a PTY
+ terminal and a multi-device fleet view. Intentionally does not provide
+ features for offensive actions.

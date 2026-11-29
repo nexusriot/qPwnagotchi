@@ -14,9 +14,10 @@ BuildArch:  @RPMARCH@
 Requires:   libxkbcommon, fontconfig, nss, libatomic, libxkbfile, dbus-libs, mesa-libGL, mesa-libEGL
 
 %description
-qPwnagotchi is a small desktop GUI to manage your own Pwnagotchi device over
-SSH: status, service control, logs, config edit with backup, plugins, SFTP,
-fleet view. Intentionally does not provide offensive features.
+qPwnagotchi is a desktop GUI to manage your own Pwnagotchi device over SSH:
+dashboard and history charts, service control, live logs, config editing with
+backups, plugin management, handshake download, SFTP, a PTY terminal and a
+multi-device fleet view. Intentionally does not provide offensive features.
 
 %install
 install -D -m 0755 @BIN@ %{buildroot}/usr/bin/qpwnagotchi

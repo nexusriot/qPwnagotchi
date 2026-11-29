@@ -61,9 +61,10 @@ class AboutDialog(QtWidgets.QDialog):
         # Details
         details = QtWidgets.QLabel(
             "<p>A small PyQt6 desktop app for remote administration of a "
-            "Pwnagotchi you already own. Provides status, service control, "
-            "log viewing, config editing, plugin toggles, an SFTP file "
-            "manager, an embedded SSH terminal, and a fleet view.</p>"
+            "Pwnagotchi you already own. Provides a dashboard with history "
+            "charts, service control, live logs, safe config editing, "
+            "plugin management, handshake download, an SFTP file manager, "
+            "a PTY terminal, and a fleet view.</p>"
             "<p>This tool intentionally does <b>not</b> provide features "
             "for offensive actions.</p>"
             f"<p>Pwnagotchi project: <a href='{APP_HOME_URL}'>{APP_HOME_URL}</a></p>"

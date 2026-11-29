@@ -4,11 +4,13 @@
 # Host build: make build | deb | rpm
 # Hermetic (Docker, no host toolchain needed):
 #   make linux-amd64     binary + .deb + .rpm  (x86_64)
-#   make linux-arm64     binary + .deb + .rpm  (aarch64, qemu-user emulation)
+#   make linux-arm64     binary + .deb + .rpm  (aarch64, qemu emulation; builds on
+#                        Debian trixie, needs glibc >= 2.39; experimental)
 #   make windows         portable .zip + NSIS installer (Wine)
 #   make dist-all        all of the above
 #   make e2e             hermetic end-to-end functional test (fake Pwnagotchi over SSH)
-#   make e2e-package     install the built amd64 .deb in a clean container and boot it
+#   make e2e-package     rebuild amd64, install its .deb in a clean container, boot it
+#   make lint            ruff
 #
 # arm64 on an x86 host needs binfmt/qemu registered once:
 #   docker run --privileged --rm tonistiigi/binfmt --install arm64
@@ -18,7 +20,7 @@ VENV    ?= .venv
 PIP     := $(VENV)/bin/pip
 PY      := $(VENV)/bin/python
 
-VERSION ?= $(shell ./scripts/version.sh 2>/dev/null || echo 0.2.0)
+VERSION ?= $(shell ./scripts/version.sh 2>/dev/null || echo 0.0.0)
 ARCH    := $(shell dpkg --print-architecture 2>/dev/null || uname -m)
 DIST    ?= dist
 DOCKER  ?= docker
@@ -32,7 +34,7 @@ export VENV
         linux-amd64 linux-arm64 windows dist-all e2e e2e-package checksums lint
 
 help:
-	@sed -n '2,15p' Makefile
+	@sed -n '2,16p' Makefile
 	@echo "Host arch: $(ARCH)   Version: $(VERSION)"
 
 $(VENV)/bin/activate: requirements-dev.txt requirements.txt

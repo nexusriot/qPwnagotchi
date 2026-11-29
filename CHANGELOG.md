@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+### Docs / housekeeping
+- README, ROADMAP, package descriptions, About dialog and Makefile help corrected to match the code (keyring-fallback warning, arm64/Windows status, REST paths, dependencies, CLI flags, data locations, known limitations); ROADMAP gained an implementation-status table.
+- `.gitignore` rewritten: Python/test/lint caches, build output and stray packages, editor/OS files, local tool settings, and runtime data (`profiles.json`, `known_hosts`, `metrics.db`) that must never be committed. `*.spec` is now anchored to the repo root so the RPM template stays tracked.
+- No functional changes.
+
 ## 0.4.0
 ### Added
 - **Metrics history**: every Dashboard/Fleet sample (CPU temperature, battery, memory, load, handshakes, AI epoch, online/offline) is stored in a local SQLite database (30-day retention, throttled to one sample per device per 20 s). New **History** tab with per-device charts, range selector (1 h – 30 d), min/avg/max, availability %, handshakes gained, hover tooltips, gaps where the device was offline, CSV export and clear.
@@ -12,6 +18,9 @@
 - Encrypted SSH keys: wrong/missing passphrase now gives a clear error; passphrase passed as bytes.
 - Backups taken in the same second no longer overwrite each other; the backup list was always empty (bad glob).
 - Transfer prompt "skip existing" now really skips; concurrent SFTP calls are serialised (hangs); thread cleanup race on window close.
+### Build / docs
+- `.deb`/`.rpm` now depend on `libxkbfile1` (Qt WebEngine failed to start without it); the arm64 target builds on Debian trixie (PyQt6 aarch64 wheels need glibc 2.39). arm64 is still unverified.
+- README, package descriptions, About dialog, Makefile help and ROADMAP brought in line with the code; ROADMAP now carries an implementation-status table.
 ### Tests
 - 194 tests (134 unit + 60 end-to-end against the fake device), including history, plugin-catalog and theme coverage.
 
@@ -40,7 +49,7 @@
 - Left navigation rail instead of 14 tabs; resizable console.
 - File manager: overwrite/skip/cancel prompt, cancellable transfers, refuses non-UTF-8 edits, keeps CRLF.
 ### Build / quality
-- CI workflow, `make lint` (ruff), `scripts/e2e-package.sh` (clean-machine .deb install + GUI boot), reproducible-build epoch, pip cache in Docker builds, `libatomic1` dependency.
+- CI workflow (written, not yet run on GitHub), `make lint` (ruff), `scripts/e2e-package.sh` (clean-machine .deb install + GUI boot), reproducible-build epoch, pip cache in Docker builds, `libatomic1` dependency.
 - Thread safety: workers are joined on close and callbacks skip destroyed windows.
 
 ## 0.2.0

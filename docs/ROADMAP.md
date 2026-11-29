@@ -1,8 +1,42 @@
 # qPwnagotchi — improvement plan
 
-> **Status (0.4.0):** also done since 0.3: `ui_main.py` split, metrics history, plugin catalog, light/dark theme.
->
-> **Status (0.3.0):** Phases 0–4 are implemented (see CHANGELOG). Intentionally *not* done: default-credential removal (kept `raspberry`/`changeme` by request), signing/licence, Android port, onedir Linux package, optional lazy WebEngine. Remaining ideas are listed at the end.
+## Implementation status (as of 0.4.1)
+
+This document is the original plan. The table records what was actually built;
+the plan text below is unchanged, so where they differ the table wins.
+
+| Item | State | Notes |
+| ---- | ----- | ----- |
+| 0.1–0.3 Session, auto-reconnect, streaming runner | done | `session.py`, `SSHClient.stream/open_shell`. No reconnect countdown/Cancel in the status bar yet (`Session.cancel_reconnect` exists). |
+| 0.4 Central remote-command module | done | `remote_cmds.py`; a few constant commands remain inline (Fleet bulk restart/reboot, Details tab). |
+| 0.5 REST path probe | done | `/api/session` then `/api/v1/session`, cached per URL. Field names verified only against the fake device. |
+| 0.6 Settings | partial | `QSettings` for window, last tab, LCD prefs, theme, notifications. |
+| 1.1 Host-key TOFU | done | Fleet shows *Trust host key…* instead of prompting. |
+| 1.2 Keyring | done, with one deviation | Passwords move to the keyring when a backend exists. **No warning** is shown on the plaintext fallback, and the `raspberry` / `changeme` defaults were deliberately kept. |
+| 1.3 Quick/auto-connect | partial | *Connect on launch* and `--profile/--connect` done; no profile hotkeys (Ctrl+1..9 switch sections). |
+| 1.4 Key-picker polish | not done | |
+| 2.1 Dashboard | done | Built on `fleet.collect_status` (no separate `device_status.py`); raw view is the *Details* tab. |
+| 2.2 Handshake manager | done | List/download/delete, no analysis. |
+| 2.3 Live log | done | |
+| 2.4 Safe config editing | done, except | Backup retention setting not done. `tomlkit` is used only to toggle an existing `enabled` key (verified by re-parsing); new keys and unparsable files use the text editor. |
+| 2.5 Plugin install/update | done | Parses `pwnagotchi plugins list`; format assumed, not verified on a device. Enable/disable goes through `config.toml`. |
+| 2.6 AUTO/MANUAL switch | done | Marker-file paths assumed, not verified on a device; not configurable per profile. |
+| 2.7 Fleet upgrades | done | |
+| 3.1 PTY terminal | done, with gaps | No scrollback view, no bracketed paste. |
+| 3.2 Notifications | partial | Tray notifications with one global on/off; no per-device rules or do-not-disturb. |
+| 3.3 Discovery | done | mDNS + well-known addresses; optional /24 scan. |
+| 3.4 LCD tab | partial | Per-profile prefs and certificate/auth handling; still reloads the whole page. |
+| 3.5 UI redesign | partial | Navigation rail, splitter, light/dark theme. No i18n, no small-screen mode. |
+| 3.6 File manager polish | partial | Conflict prompt, cancel, UTF-8/CRLF safety; no resume or per-file progress. |
+| 4.1 CI | written, never run | `.github/workflows/ci.yml`. |
+| 4.2 Package smoke test | partial | `scripts/e2e-package.sh` covers the amd64 `.deb` only. |
+| 4.3 Release hygiene | partial | Changelog and tag-driven versions done; **no LICENSE file**, no signing. |
+| 4.4 Static quality | partial | ruff only; no mypy. |
+| 4.5 Thread safety | done | Workers joined on close; SFTP calls serialised. |
+| Android port | not started | |
+| Added later (not in the plan) | done | Metrics history, plugin catalog, light/dark theme, `ui_main.py` split. |
+
+Builds: amd64 (binary, `.deb`, `.rpm`) and Windows (installer, zip) have been built; arm64 has not completed a build.
 
 Scope: the PyQt6 desktop app (`pwnman/pwnman/`). The pasted list targets an
 Android client (Keystore, ViewModel, widgets, tiles). Items are mapped to their
